@@ -13,7 +13,9 @@ class AidcAT19 < Formula
   sha256 "8315799a08a655ac9709d4989a1d2db8a066b1d939c4a3774e508bd9a6a9b1aa"
   license "MIT"
 
-  keg_only :versioned_formula
+  # It installs the same `aidc` command as the unversioned formula, so the two are never both
+  # installed: one is uninstalled for the other (aidc update does it), never left unlinked.
+  conflicts_with "aidc", because: "both install the aidc command"
 
   depends_on "jq"
   depends_on "gettext"
@@ -21,25 +23,15 @@ class AidcAT19 < Formula
   def install
     # .devcontainer/ is load-bearing (dev-base build context); Dir["*"] omits dotfiles.
     libexec.install Dir["*", ".devcontainer"].reject { |f| f == "tests" }
-    # keg_only suppresses the default bin/ symlink; no bin.install_symlink here so
-    # `brew link --force` won't collide with the unversioned aidc formula's
-    # bin/aidc. Users opt in explicitly (see caveats).
+    bin.install_symlink libexec/"scripts/aidc"
   end
 
   def caveats
     <<~EOS
-      aidc@1.9 is keg-only and won't be on your PATH by default.
-
-      For a quick check on this pinned version without switching defaults:
-        #{HOMEBREW_PREFIX}/opt/aidc@1.9/libexec/scripts/aidc <subcommand>
-
-      To switch your default `aidc` binary to this pinned version:
-        brew unlink aidc 2>/dev/null
-        brew link --overwrite --force aidc@1.9
-
-      To go back to the latest unversioned aidc:
-        brew unlink aidc@1.9
-        brew link aidc
+      aidc update moves you between this and the unversioned aidc for you. By hand:
+        brew uninstall aidc && brew install pacepace/aidc/aidc@1.9
+      and back:
+        brew uninstall aidc@1.9 && brew install pacepace/aidc/aidc
     EOS
   end
 

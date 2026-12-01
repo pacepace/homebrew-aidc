@@ -9,11 +9,13 @@
 class AidcAT20 < Formula
   desc "AI Dev Container 2.0 - pinned major.minor for stability/compliance"
   homepage "https://github.com/pacepace/aidc"
-  url "https://github.com/pacepace/aidc/archive/refs/tags/v2.0.0-beta.1.tar.gz"
-  sha256 "8ed80065f62f8fb7279c4efdf263b50fc1a6e717df7dc67d89a231eb054f2c16"
+  url "https://github.com/pacepace/aidc/archive/refs/tags/v2.0.0-beta.2.tar.gz"
+  sha256 "d9a1da42e445ac9ef81338517f262acfa5e533a1f27112b9a332debf2baed46a"
   license "MIT"
 
-  keg_only :versioned_formula
+  # It installs the same `aidc` command as the unversioned formula, so the two are never both
+  # installed: one is uninstalled for the other (aidc update does it), never left unlinked.
+  conflicts_with "aidc", because: "both install the aidc command"
 
   depends_on "jq"
   depends_on "gettext"
@@ -21,25 +23,15 @@ class AidcAT20 < Formula
   def install
     # .devcontainer/ is load-bearing (dev-base build context); Dir["*"] omits dotfiles.
     libexec.install Dir["*", ".devcontainer"].reject { |f| f == "tests" }
-    # keg_only suppresses the default bin/ symlink; no bin.install_symlink here so
-    # `brew link --force` won't collide with the unversioned aidc formula's
-    # bin/aidc. Users opt in explicitly (see caveats).
+    bin.install_symlink libexec/"scripts/aidc"
   end
 
   def caveats
     <<~EOS
-      aidc@2.0 is keg-only and won't be on your PATH by default.
-
-      For a quick check on this pinned version without switching defaults:
-        #{HOMEBREW_PREFIX}/opt/aidc@2.0/libexec/scripts/aidc <subcommand>
-
-      To switch your default `aidc` binary to this pinned version:
-        brew unlink aidc 2>/dev/null
-        brew link --overwrite --force aidc@2.0
-
-      To go back to the latest unversioned aidc:
-        brew unlink aidc@2.0
-        brew link aidc
+      aidc update moves you between this and the unversioned aidc for you. By hand:
+        brew uninstall aidc && brew install pacepace/aidc/aidc@2.0
+      and back:
+        brew uninstall aidc@2.0 && brew install pacepace/aidc/aidc
     EOS
   end
 

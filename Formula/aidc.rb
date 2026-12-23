@@ -9,8 +9,8 @@
 class Aidc < Formula
   desc "AI Dev Container: sandboxed Claude Code, locked-down egress, taint detection"
   homepage "https://github.com/pacepace/aidc"
-  url "https://github.com/pacepace/aidc/archive/refs/tags/v1.9.10.tar.gz"
-  sha256 "8315799a08a655ac9709d4989a1d2db8a066b1d939c4a3774e508bd9a6a9b1aa"
+  url "https://github.com/pacepace/aidc/archive/refs/tags/v1.9.11.tar.gz"
+  sha256 "4566c9fb640598b5652f6962bb2785758dbbf8d833bc7e7bbcf6e84a7b4acccd"
   license "MIT"
 
   depends_on "jq"

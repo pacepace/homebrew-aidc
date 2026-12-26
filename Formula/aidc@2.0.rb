@@ -9,8 +9,8 @@
 class AidcAT20 < Formula
   desc "AI Dev Container 2.0 - pinned major.minor for stability/compliance"
   homepage "https://github.com/pacepace/aidc"
-  url "https://github.com/pacepace/aidc/archive/refs/tags/v2.0.0-beta.33.tar.gz"
-  sha256 "eddbd50a7397f09e1ae1d9e097fea28ee45ba3b169f7723b96f3130dec7e63d9"
+  url "https://github.com/pacepace/aidc/archive/refs/tags/v2.0.0-beta.34.tar.gz"
+  sha256 "6b438190f0f2c360380d5065f8ad656b6abb4340a37dcf18e0fd42dc97429631"
   license "MIT"
 
   # It installs the same `aidc` command as the unversioned formula, so the two are never both

@@ -7,7 +7,7 @@
 # construct beyond the documented allowlist is rejected by `make lint`
 # (release/lint-formula-template.sh).
 class AidcAT18 < Formula
-  desc "AI Dev Container 1.8 - pinned major.minor for stability/compliance"
+  desc "AI Dev Command 1.8 - pinned major.minor for stability/compliance"
   homepage "https://github.com/pacepace/aidc"
   url "https://github.com/pacepace/aidc/archive/refs/tags/v1.8.3.tar.gz"
   sha256 "d093afd6f393e174b5331b0f2ffb06858d16fba69997c473f7abf2bf53afe80b"
